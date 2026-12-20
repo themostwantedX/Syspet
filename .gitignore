@@ -1,0 +1,6 @@
+runtime/
+__pycache__/
+*.pyc
+data/alerts.log
+data/prediction.txt
+data/team_history.csv
