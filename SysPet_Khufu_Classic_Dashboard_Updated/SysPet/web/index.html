@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1d1713">
+<title>SysPet - Khufu the Camel</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="shell">
+<header class="topbar">
+  <div class="brand"><div class="brand-mark">◆</div><div><h1>Khufu the Camel</h1><p>Your computer has feelings · LIVE SYSTEM MONITORING</p></div></div>
+  <div class="live"><i></i><span>System Online</span><b id="connection">· CONNECTING</b></div>
+</header>
+<section class="hero" aria-live="polite">
+  <div class="pet" id="pet"><span id="face" class="face">(^_^)</span><span id="petEffect" class="effect">✦</span></div>
+  <h2 id="activity">Waiting for system readings...</h2>
+  <div class="mood" id="mood">Happy</div>
+  <p id="reason">Waiting for measurements.</p>
+  <small id="updated">Connecting...</small>
+</section>
+<section class="metrics">
+  <article class="metric"><span>CPU</span><strong id="cpu">--</strong></article>
+  <article class="metric"><span>Memory</span><strong id="ram">--</strong></article>
+  <article class="metric"><span>Disk</span><strong id="disk">--</strong></article>
+  <article class="metric"><span>Load</span><strong id="load">--</strong></article>
+  <article class="metric"><span>Temp</span><strong id="temp">n/a</strong></article>
+  <article class="metric"><span>Zombies</span><strong id="zombies">0</strong></article>
+</section>
+<section class="panel alerts"><div class="section-title"><span class="section-icon">♟</span><h2>Last 5 Alerts</h2></div><ul id="alerts"><li>No alerts yet.</li></ul></section>
+<section class="panel report"><div class="section-title"><span class="section-icon">▤</span><h2>Report: last hour</h2><a href="/api/report" target="_blank" rel="noopener">Open report ↗</a></div><div id="reportBars" class="bars" aria-label="Last-hour CPU activity"></div><small id="sampleStatus">Waiting for first sample</small></section>
+<footer>SysPet · Khufu the Camel · <span id="hostStatus">System monitor</span></footer>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
