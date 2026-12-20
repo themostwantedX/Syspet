@@ -14,3 +14,4 @@ SLEEP_LOAD=1.0
 SLEEP_AFTER_MINUTES=1
 ALERT_COOLDOWN=600
 HOST_LABEL="$(hostname)"
+# Senses thresholds (Ahmed Hassan)
