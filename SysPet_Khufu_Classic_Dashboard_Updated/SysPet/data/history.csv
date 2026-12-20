@@ -1,1 +1,0 @@
-timestamp,datetime,host,cpu_percent,ram_percent,disk_percent,rx_kbps,tx_kbps,load1,temp_c,temp_mode,mood,reason
