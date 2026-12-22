@@ -48,6 +48,9 @@ class Handler(SimpleHTTPRequestHandler):
             data=rows(); latest=data[-1] if data else {}; all_alerts=alerts(); now=int(time.time())
             recent=[x for x in all_alerts if now-x["timestamp"]<=120]
             pred=prediction(); mood=latest.get("mood","Happy"); reason=latest.get("reason","Waiting for first measurement.")
+            security_24h=[x for x in all_alerts if now-x["timestamp"]<=86400]
+            security_counts={kind:sum(1 for x in security_24h if x["type"].upper()==kind) for kind in ("LOGIN","PORT","PROCESS","INTEGRITY")}
+            security_summary={"level":"ALERT" if security_24h else "CLEAR","total24h":len(security_24h),"recent2m":len(recent),"counts":security_counts,"latest":security_24h[-1] if security_24h else None}
             if recent: mood="Scared"; reason=recent[-1]["message"]
             elif pred["mood"]=="Worried": mood="Worried"; reason=pred["reason"]
             if mood not in MOODS: mood="Happy"
@@ -68,7 +71,7 @@ class Handler(SimpleHTTPRequestHandler):
             achievement=bool(data and sample_age is not None and sample_age <= 15 and now-streak_start>=86400)
             payload={"latest":latest,"mood":mood,"reason":reason,"prediction":pred,"alerts":list(reversed(all_alerts[-5:])),
               "history":data[-120:],"weekHistory":week,"teamStats":{"machines":len(hosts),"hosts":sorted(hosts),"averages":team_avg,"samples":len(team)},
-              "achievement":achievement,"sampleCount":len(data),"lastSampleAge":sample_age}
+              "achievement":achievement,"sampleCount":len(data),"lastSampleAge":sample_age,"security":security_summary}
             return self.send_json(payload)
         if path=="/api/report":
             cutoff=int(time.time())-3600; recent=[r for r in rows() if int(number(r,"timestamp"))>=cutoff]

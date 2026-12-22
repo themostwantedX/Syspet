@@ -3,34 +3,84 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#1d1713">
-<title>SysPet - Khufu the Camel</title>
+<meta name="theme-color" content="#100d09">
+<title>SysPet · Khufu SOC Dashboard</title>
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body data-mood="Happy">
 <main class="shell">
-<header class="topbar">
-  <div class="brand"><div class="brand-mark">◆</div><div><h1>Khufu the Camel</h1><p>Your computer has feelings · LIVE SYSTEM MONITORING</p></div></div>
-  <div class="live"><i></i><span>System Online</span><b id="connection">· CONNECTING</b></div>
-</header>
-<section class="hero" aria-live="polite">
-  <div class="pet" id="pet"><span id="face" class="face">(^_^)</span><span id="petEffect" class="effect">✦</span></div>
-  <h2 id="activity">Waiting for system readings...</h2>
-  <div class="mood" id="mood">Happy</div>
-  <p id="reason">Waiting for measurements.</p>
-  <small id="updated">Connecting...</small>
-</section>
-<section class="metrics">
-  <article class="metric"><span>CPU</span><strong id="cpu">--</strong></article>
-  <article class="metric"><span>Memory</span><strong id="ram">--</strong></article>
-  <article class="metric"><span>Disk</span><strong id="disk">--</strong></article>
-  <article class="metric"><span>Load</span><strong id="load">--</strong></article>
-  <article class="metric"><span>Temp</span><strong id="temp">n/a</strong></article>
-  <article class="metric"><span>Zombies</span><strong id="zombies">0</strong></article>
-</section>
-<section class="panel alerts"><div class="section-title"><span class="section-icon">♟</span><h2>Last 5 Alerts</h2></div><ul id="alerts"><li>No alerts yet.</li></ul></section>
-<section class="panel report"><div class="section-title"><span class="section-icon">▤</span><h2>Report: last hour</h2><a href="/api/report" target="_blank" rel="noopener">Open report ↗</a></div><div id="reportBars" class="bars" aria-label="Last-hour CPU activity"></div><small id="sampleStatus">Waiting for first sample</small></section>
-<footer>SysPet · Khufu the Camel · <span id="hostStatus">System monitor</span></footer>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">𓃰</div>
+      <div><h1>SysPet</h1><p>Khufu the Camel · <span id="hostStatus">SYSTEM MONITOR</span></p></div>
+    </div>
+    <div class="toolbar">
+      <span class="connection"><i></i><b id="connection">CONNECTING</b></span>
+      <button id="soundToggle" class="tool-btn" type="button" aria-pressed="true">Sound: on</button>
+      <button id="notifyToggle" class="tool-btn" type="button" aria-pressed="false">Notify: off</button>
+      <a class="tool-btn report-link" href="/api/report" target="_blank" rel="noopener">Last-hour report</a>
+    </div>
+  </header>
+
+  <section class="dashboard-grid">
+    <aside class="pet-card panel" aria-live="polite">
+      <div class="pet-stage" id="petStage">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="stage-glow"></div>
+        <div class="pet-3d" id="pet">
+          <div class="pet-shadow"></div>
+          <img id="petImage" src="moods/happy.png" alt="Khufu the camel, happy mood">
+          <span class="pet-spark" id="petEffect" aria-hidden="true">✦</span>
+        </div>
+      </div>
+      <div class="mood-line"><h2 id="mood">Happy</h2><span class="mood-tag" id="moodTag">STABLE</span></div>
+      <p class="activity" id="activity">Your system is looking good.</p>
+      <p class="reason" id="reason">Waiting for system measurements.</p>
+      <small id="updated">Waiting for first update...</small>
+      <div class="demo-controls">
+        <button class="demo-btn" id="demoToggle" type="button">▶ Preview 7 moods</button>
+        <span id="demoStatus">Live system mode</span>
+      </div>
+    </aside>
+
+    <div class="right-column">
+      <section class="metrics">
+        <article class="metric"><div class="metric-head"><span>CPU</span><b id="cpu">--</b></div><div class="meter"><i id="cpuBar"></i></div><div class="spark" id="cpuSpark"></div></article>
+        <article class="metric"><div class="metric-head"><span>MEMORY</span><b id="ram">--</b></div><div class="meter"><i id="ramBar"></i></div><div class="spark" id="ramSpark"></div></article>
+        <article class="metric"><div class="metric-head"><span>DISK</span><b id="disk">--</b></div><div class="meter"><i id="diskBar"></i></div><div class="spark" id="diskSpark"></div></article>
+        <article class="metric"><div class="metric-head"><span>LOAD (1M)</span><b id="load">--</b></div><div class="meter"><i id="loadBar"></i></div><small>System load average</small></article>
+        <article class="metric"><div class="metric-head"><span>TEMPERATURE</span><b id="temp">--</b></div><div class="meter"><i id="tempBar"></i></div><small id="tempNote">Sensor status unavailable</small></article>
+        <article class="metric"><div class="metric-head"><span>ZOMBIES</span><b id="zombies">--</b></div><div class="meter"><i id="zombieBar"></i></div><small>Defunct processes</small></article>
+        <article class="metric network-card"><div class="metric-head"><span>NETWORK</span><b id="network">↓ 0.0 KB/s　↑ 0.0 KB/s</b></div><div class="network-track"><i></i></div><small>Received / transmitted</small></article>
+      </section>
+
+      <section class="soc-panel panel">
+        <div class="section-title"><span class="eyebrow">SOC · SECURITY STATUS</span><span id="securityLevel" class="security-level">CHECKING</span></div>
+        <div class="soc-overview">
+          <div class="soc-count"><strong id="alertTotal">0</strong><span>TOTAL</span></div>
+          <div class="soc-count"><strong id="highTotal">0</strong><span>HIGH</span></div>
+          <div class="soc-count"><strong id="recentTotal">0</strong><span>LAST 2 MIN</span></div>
+        </div>
+        <p id="securitySummary">Waiting for Guard Dog security events.</p>
+        <div class="security-grid">
+          <div><span>Failed logins</span><b id="failedLogins">0</b></div>
+          <div><span>New ports</span><b id="newPorts">0</b></div>
+          <div><span>Process alerts</span><b id="processAlerts">0</b></div>
+          <div><span>File changes</span><b id="integrityAlerts">0</b></div>
+        </div>
+      </section>
+
+      <section class="panel alerts">
+        <div class="section-title"><span class="eyebrow">LAST 5 ALERTS</span><span class="subtle">GUARD DOG</span></div>
+        <ul id="alerts"><li>No alerts yet.</li></ul>
+      </section>
+      <section class="panel report">
+        <div class="section-title"><span class="eyebrow">SYSTEM ACTIVITY</span><span class="subtle" id="sampleStatus">Waiting for samples</span></div>
+        <div id="reportBars" class="bars" aria-label="Recent CPU activity"></div>
+      </section>
+    </div>
+  </section>
+  <footer>SYSPET · KHUFU THE CAMEL · LOCAL DEFENSIVE MONITORING</footer>
 </main>
 <script src="script.js"></script>
 </body>
